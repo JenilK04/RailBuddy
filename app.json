@@ -9,15 +9,36 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.railbuddy",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "remote-notification"
+        ],
+        "NSLocationWhenInUseUsageDescription": "RailBuddy uses your location to track your journey toward your destination.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "RailBuddy tracks your location in the background to ensure you are woken up before reaching your station.",
+        "NSLocationAlwaysUsageDescription": "Continuous location access is required for the destination alarm to function even when the app is closed."
+      }
     },
     "android": {
+      "package": "com.yourname.railbuddy",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "WAKE_LOCK",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ],
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
@@ -27,6 +48,9 @@
     },
     "plugins": [
       "expo-router",
+      "expo-location",
+      "expo-task-manager",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
